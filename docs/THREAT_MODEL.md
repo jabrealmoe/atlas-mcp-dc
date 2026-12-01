@@ -1,6 +1,6 @@
 # Threat model
 
-**Status:** design baseline for Phases 0 and 1. A listed protection is a requirement until its test exists. Each pull request must update the test links and remaining risks.
+**Status:** updated for Phase 1. [Test coverage](#test-coverage) shows which protections are tested. Everything else is still a requirement. All tests use mocks, and there hasn't been an independent security review.
 
 ## What we protect
 
@@ -40,6 +40,29 @@ Phase 1 uses stdio, with one local user and one Atlassian identity per process. 
 | T16 | **Supply-chain attack:** a dependency, spec or build step is changed. | Pinned versions and hashes, minimal dependencies, CI permissions and vulnerability checks. Generated changes are reviewed. | A pinned version may already be unsafe. |
 | T17 | **TLS or network attack.** | Normal certificate checks and optional custom certificate authorities. Plain HTTP works only for explicitly enabled loopback tests. | A compromised trusted certificate authority can still intercept traffic. |
 | T18 | **WebSudo bypass.** | Never store or replay admin passwords, copy cookies or disable WebSudo. | Some admin tools may not work until a supported method is proven. |
+
+## Test coverage
+
+Unless noted, these tests are in [`internal/app/app_test.go`](../internal/app/app_test.go).
+
+| Threat | Tests | Still missing |
+|---|---|---|
+| T01 | `TestDefaultsAreReadOnlyUser`, `TestResultsLeaveOutExtraDataAndKeepExactValues` | Tests with AI models and malicious content |
+| T02 | `TestAccessMatrix`, `TestMCPClients`, [policy tests](../internal/policy/policy_test.go), [catalog tests](../internal/catalog/catalog_test.go) | Live tests of every permission |
+| T03, T10 | Not needed while each process has one user | **Required before HTTP is available (Phase 5)** |
+| T04 | [Configuration tests](../internal/config/config_test.go), `TestRedirectsNeverReceiveTheToken`, `TestErrorsLeaveOutSecretsAndURLs` | Token rotation, and detecting a shared account |
+| T05, T17 | [HTTP client tests](../internal/atlassian/client_test.go): addresses, redirects, proxies and certificates | Tests on a real network |
+| T06 | `FuzzPathValues` | Real reverse proxies |
+| T07 | [JQL tests](../internal/tools/jira/jql_test.go), `FuzzScopeJQL`, `TestSearchIsLimitedAndFiltered` | Jira's own JQL reader. CQL and AQL aren't used yet. |
+| T08 | `TestApprovalsWorkOnceForOneExactAction`, `TestMCPClients`, [approval tests](../internal/approval/approval_test.go) | A shared store, and approval outside the MCP client |
+| T09 | The "changed target" test, `TestPageEdits` | Live version conflicts. Comment deletion has no version check in its API. |
+| T11 | `TestUnclearWritesAreNotRetried`, `TestRetries`, `TestCancelledWrites` | Live connection failures |
+| T12 | `TestRateLimitStopsCalls`, `TestArgumentsMustBeClear`, `TestOversizedResultsFailWithoutBeingCut` | Load tests and slow-search tests |
+| T13 | `TestAllowlistsUseTheActualTarget`, `TestResultsLeaveOutExtraDataAndKeepExactValues` | Data could still be inferred from response times |
+| T14 | `TestAuditFailureStopsWrites`, `TestAuditLeavesOutContent`, `TestAuditFile` | Tamper-proof storage. If saving a final result fails, only the earlier attempt is certain to be recorded. |
+| T15 | App packs can't be turned on (configuration tests) | Required in Phase 6 |
+| T16 | [Spec tests](../internal/specs/specs_test.go) and [CI](../.github/workflows/ci.yml) | Container scans, signed releases and checksums for CI's command-line tools |
+| T18 | `TestWebSudoIsReported` | **All live WebSudo behavior.** Detection looks for "websudo" in error responses, which may not be reliable. |
 
 ## Safety rules
 

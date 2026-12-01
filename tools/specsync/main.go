@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/jabrealmoe/atlas-mcp-dc/internal/catalog"
 	"github.com/jabrealmoe/atlas-mcp-dc/internal/specs"
 )
 
@@ -25,7 +26,7 @@ func main() {
 
 func run(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: specsync fetch | inventory | keys | compare <source-id> <source-id>")
+		return fmt.Errorf("usage: specsync fetch | inventory | keys | check-catalog | compare <source-id> <source-id>")
 	}
 	lock, err := specs.LoadLock(lockPath)
 	if err != nil {
@@ -64,6 +65,8 @@ func run(args []string) error {
 			fmt.Printf("%s\t%s\t%s\n", o.Domain, o.Key, o.Tag)
 		}
 		return nil
+	case "check-catalog":
+		return checkCatalog(lock)
 	case "compare":
 		if len(args) != 3 {
 			return fmt.Errorf("usage: specsync compare <source-id> <source-id>")
@@ -105,5 +108,37 @@ func compare(lock *specs.Lock, idA, idB string) error {
 		}
 		fmt.Println()
 	}
+	return nil
+}
+
+// checkCatalog compares our catalog with the pinned specs in both directions.
+func checkCatalog(lock *specs.Lock) error {
+	ops, err := specs.Inventory(lock, cacheDir)
+	if err != nil {
+		return err
+	}
+	cat, err := catalog.Load()
+	if err != nil {
+		return err
+	}
+	official := map[string]specs.Operation{}
+	for _, o := range ops {
+		official[o.Domain+" "+o.Key] = o
+	}
+	for _, o := range cat.Operations {
+		if _, ok := official[o.Domain+" "+o.Operation]; !ok {
+			return fmt.Errorf("%s isn't in the pinned specs", o.Operation)
+		}
+	}
+	if len(cat.Operations) != len(official) {
+		return fmt.Errorf("the catalog has %d operations, but the specs have %d", len(cat.Operations), len(official))
+	}
+	for _, t := range cat.Tools {
+		o := official[t.Domain+" "+t.Operation]
+		if o.OperationID != t.Source.OperationID || o.SpecID != t.Source.Spec {
+			return fmt.Errorf("%s: the specs list %s in %s", t.Name, o.OperationID, o.SpecID)
+		}
+	}
+	fmt.Printf("catalog matches the specs: %d operations, %d tools\n", len(cat.Operations), len(cat.Tools))
 	return nil
 }

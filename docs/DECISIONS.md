@@ -17,3 +17,9 @@ Record important decisions here. Don't delete old ones; mark them as replaced an
 | D011 | Return both structured JSON and compact JSON text. | The MCP spec recommends text for compatibility. This may duplicate data in some clients, so we measure each part separately. |
 | D012 | Treat access levels as tool limits, not Atlassian permissions. | Every call still needs permission from Atlassian. A stolen PAT isn't limited by the server's access level. |
 | D013 | Save an audit record before every write. | If the record can't be saved, the write doesn't happen. Local files aren't tamper-proof. |
+| D014 | Check the target's location before its permissions. | This keeps error messages from showing whether something outside the allowlist exists. Response times may still give clues. |
+| D015 | The operator sets the product version. | Tool availability doesn't change while the server runs. The server doesn't check the version yet. |
+| D016 | Classify the Assets object read as `delegated`. | The spec doesn't document object permissions, so we use the stricter level until it's tested on a live instance. |
+| D017 | Require approval for every JSM comment, and refuse Jira comments on JSM issues. | A wrong visibility setting could show internal notes to customers. |
+| D018 | Edit a page by replacing text that appears exactly once. | This protects the rest of the page after a partial read, and keeps requests small. |
+| D019 | Ignore proxy settings. | A proxy could receive the token. If a network requires one, support needs its own security review. |
