@@ -1,0 +1,46 @@
+{
+  "checkedOn": "2026-12-01",
+  "expectedUniqueOperations": 743,
+  "sources": [
+    {
+      "id": "jira-11.3.14",
+      "product": "jira",
+      "version": "11.3.14",
+      "role": "primary",
+      "url": "https://dac-static.atlassian.com/server/jira/platform/jira_software_dc_11003_swagger.v3.json",
+      "sha256": "c66a3ee09773d28fa2110f4a2ea85ccc3c725cf8eea17014b99cb967a415c75b",
+      "pathPrefix": "/rest",
+      "operations": 437
+    },
+    {
+      "id": "jsm-11.3.14",
+      "product": "jsm",
+      "version": "11.3.14",
+      "role": "primary",
+      "url": "https://dac-static.atlassian.com/server/jira-servicedesk/11.3.swagger.v3.json?_v=1.0.73",
+      "sha256": "2d6895793931f18d00a08018ec290a6672fc1a3d2d0e470252aba8b78ae315d7",
+      "pathPrefix": "/rest",
+      "operations": 514
+    },
+    {
+      "id": "confluence-10.2.23",
+      "product": "confluence",
+      "version": "10.2.23",
+      "role": "primary",
+      "url": "https://dac-static.atlassian.com/server/confluence/10.2.23.swagger.v3.json",
+      "sha256": "59b1017a878765bed5795e76afef86383d34e9b4a1650fd09fa5f3aee4fa2d89",
+      "pathPrefix": "",
+      "operations": 183
+    },
+    {
+      "id": "confluence-11.1.0",
+      "product": "confluence",
+      "version": "11.1.0",
+      "role": "compare",
+      "url": "https://dac-static.atlassian.com/server/confluence/11.1.0.swagger.v3.json",
+      "sha256": "4ff4cecfe26f6617c4798618ac7aa06f5d08c0d3efccc6dab31000f306f49bb8",
+      "pathPrefix": "",
+      "operations": 183
+    }
+  ]
+}

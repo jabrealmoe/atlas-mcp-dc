@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-labelledby="t d">
+  <title id="t">A bowl of AI slop</title>
+  <desc id="d">A cartoon bowl overflows with green goo, buzzwords, a six-fingered hand and a made-up API endpoint. A nutrition label lists 100 percent filler.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f1e"/><stop offset="1" stop-color="#14213a"/>
+    </linearGradient>
+    <linearGradient id="goo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8f45a"/><stop offset="1" stop-color="#65a30d"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f7fb"/><stop offset="1" stop-color="#a9bad0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="560" rx="20" fill="url(#bg)"/>
+
+  <!-- steam -->
+  <g fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round" opacity="0.4">
+    <path d="M205 150 C180 122 230 102 205 70"/>
+    <path d="M330 118 C305 90 355 70 330 36"/>
+    <path d="M468 150 C443 122 493 102 468 70"/>
+  </g>
+
+  <!-- table shadow -->
+  <ellipse cx="335" cy="500" rx="205" ry="18" fill="#050812" opacity="0.7"/>
+
+  <!-- spoon, behind the slop -->
+  <path d="M502 252 L604 84" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>
+  <path d="M504 250 L604 84" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- six-fingered hand, sinking -->
+  <g fill="#f2b48c" stroke="#8a4b2a" stroke-width="3">
+    <rect x="169" y="158" width="17" height="74" rx="8.5" transform="rotate(-24 177 232)"/>
+    <rect x="184" y="140" width="17" height="90" rx="8.5" transform="rotate(-12 192 230)"/>
+    <rect x="202" y="132" width="17" height="98" rx="8.5"/>
+    <rect x="220" y="134" width="17" height="96" rx="8.5" transform="rotate(8 228 230)"/>
+    <rect x="236" y="146" width="17" height="84" rx="8.5" transform="rotate(18 244 230)"/>
+    <rect x="248" y="172" width="17" height="66" rx="8.5" transform="rotate(42 256 238)"/>
+    <path d="M166 212 Q212 196 258 214 L250 292 H176 Z"/>
+  </g>
+
+  <!-- slop -->
+  <path d="M112 284 C120 238 168 256 190 244 C222 216 258 250 286 226 C318 190 372 196 396 232 C428 218 462 226 480 248 C520 240 556 256 558 284 Z" fill="url(#goo)"/>
+  <path d="M112 284 C112 262 558 262 558 284 C558 312 112 312 112 284 Z" fill="url(#goo)"/>
+
+  <!-- bowl -->
+  <path d="M106 290 C110 420 196 492 335 492 C474 492 560 420 564 290 C500 318 170 318 106 290 Z" fill="url(#bowl)"/>
+  <path d="M106 290 C170 318 500 318 564 290" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- drips -->
+  <path d="M150 300 C150 300 146 372 163 372 C180 372 176 305 176 305 Z" fill="#84cc16"/>
+  <path d="M470 308 C470 308 466 408 485 408 C504 408 500 303 500 303 Z" fill="#84cc16"/>
+  <path d="M520 300 C520 300 518 342 530 342 C542 342 540 296 540 296 Z" fill="#84cc16"/>
+
+  <!-- face of the slop -->
+  <circle cx="322" cy="234" r="16" fill="#ffffff"/><circle cx="366" cy="230" r="20" fill="#ffffff"/>
+  <circle cx="327" cy="238" r="7" fill="#10192b"/><circle cx="359" cy="224" r="8" fill="#10192b"/>
+  <path d="M316 266 Q345 286 378 262" fill="none" stroke="#2f4a0b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M352 274 q4 24 13 -4 Z" fill="#fb7185"/>
+
+  <!-- bowl label -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" font-weight="700">
+    <text x="322" y="392" font-size="43" fill="#14213a">AI SLOP</text>
+    <text x="322" y="424" font-size="15" fill="#475569">now with 40% more tokens</text>
+  </g>
+
+  <!-- floating buzzwords -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">
+    <g transform="rotate(-8 92 148)"><rect x="32" y="128" width="120" height="36" rx="18" fill="#7c3aed"/><text x="92" y="152" fill="#ffffff">let's delve</text></g>
+    <g transform="rotate(7 420 104)"><rect x="358" y="84" width="124" height="36" rx="18" fill="#0f766e"/><text x="420" y="108" fill="#ffffff">synergize!</text></g>
+    <g transform="rotate(-5 252 92)"><rect x="168" y="72" width="168" height="36" rx="18" fill="#be123c"/><text x="252" y="96" fill="#ffffff">game-changing</text></g>
+  </g>
+
+  <!-- nutrition label -->
+  <g transform="rotate(2 805 285)">
+    <rect x="660" y="66" width="290" height="432" rx="6" fill="#f8fafc"/>
+    <rect x="668" y="74" width="274" height="416" fill="none" stroke="#0f172a" stroke-width="2"/>
+    <g font-family="Helvetica, Arial, sans-serif" fill="#0f172a">
+      <text x="682" y="114" font-size="31" font-weight="800">Slop Facts</text>
+      <text x="682" y="140" font-size="15">Serving size: 1 context window</text>
+      <rect x="682" y="152" width="246" height="9"/>
+      <g font-size="18" font-weight="700">
+        <text x="682" y="191">Filler</text><text x="928" y="191" text-anchor="end">100%</text>
+        <text x="682" y="227">Confidence</text><text x="928" y="227" text-anchor="end">900%</text>
+        <text x="682" y="263">Evidence</text><text x="928" y="263" text-anchor="end">0%</text>
+        <text x="682" y="299">Fingers per hand</text><text x="928" y="299" text-anchor="end">6</text>
+        <text x="682" y="335">Em dashes</text><text x="928" y="335" text-anchor="end">— — —</text>
+      </g>
+      <g stroke="#0f172a" stroke-width="1">
+        <path d="M682 202 H928"/><path d="M682 238 H928"/><path d="M682 274 H928"/><path d="M682 310 H928"/>
+      </g>
+      <rect x="682" y="348" width="246" height="5"/>
+      <text x="682" y="379" font-size="14" font-weight="700">May contain made-up endpoints:</text>
+      <text x="682" y="403" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#be123c">GET /rest/api/99/vibes</text>
+      <text x="682" y="441" font-size="14">Not a significant source</text>
+      <text x="682" y="461" font-size="14">of working software.</text>
+    </g>
+  </g>
+</svg>
