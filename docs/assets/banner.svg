@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">atlas-mcp-dc</title>
+  <desc id="desc">MCP servers for Jira, Jira Service Management and Confluence Data Center. An AI client connects through a policy gate to three servers.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f1e"/>
+      <stop offset="1" stop-color="#14213a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#a3e635"/>
+    </linearGradient>
+    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="752" y1="0" x2="1010" y2="0">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#a3e635"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#8fb3d9" opacity="0.16"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="400" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="20" fill="url(#grid)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="64" y="106" font-size="17" fill="#5eead4">MCP / SELF-HOSTED / DATA CENTER</text>
+    <text x="60" y="184" font-size="64" font-weight="700" fill="#f8fafc">atlas-mcp-dc</text>
+  </g>
+  <rect x="64" y="208" width="92" height="5" rx="2.5" fill="url(#accent)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="64" y="258" font-size="25" fill="#dbe7f5">Your Data Center. Your AI.</text>
+    <text x="64" y="292" font-size="25" fill="#dbe7f5">Your rules.</text>
+    <text x="64" y="342" font-size="17" fill="#9fb3cc">520-tool target  ·  4 access levels  ·  read-only by default</text>
+  </g>
+
+  <g fill="none" stroke="url(#wire)" stroke-width="2.5">
+    <path d="M752 200.5 H833"/>
+    <path d="M927 200 C972 200 966 98 1010 98"/>
+    <path d="M927 200.5 H1010"/>
+    <path d="M927 200 C972 200 966 302 1010 302"/>
+  </g>
+  <g fill="#a3e635">
+    <circle cx="792" cy="200.5" r="5"/>
+    <circle cx="1010" cy="98" r="5"/>
+    <circle cx="1010" cy="200.5" r="5"/>
+    <circle cx="1010" cy="302" r="5"/>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <circle cx="710" cy="200" r="42" fill="#111c32" stroke="#5eead4" stroke-width="2"/>
+    <text x="710" y="207" font-size="20" font-weight="700" fill="#f8fafc">AI</text>
+
+    <path d="M880 142 L927 160 V202 C927 231 908 250 880 262 C852 250 833 231 833 202 V160 Z" fill="#111c32" stroke="url(#accent)" stroke-width="3"/>
+    <path d="M862 200 L875 213 L900 186" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="880" y="294" font-size="15" fill="#9fb3cc">policy gate</text>
+
+    <g fill="#111c32" stroke="#36506f" stroke-width="1.5">
+      <rect x="1010" y="66" width="206" height="64" rx="12"/>
+      <rect x="1010" y="168" width="206" height="64" rx="12"/>
+      <rect x="1010" y="270" width="206" height="64" rx="12"/>
+    </g>
+    <g font-size="19" font-weight="600" fill="#f8fafc">
+      <text x="1113" y="104">jira</text>
+      <text x="1113" y="206">jsm + assets</text>
+      <text x="1113" y="308">confluence</text>
+    </g>
+  </g>
+</svg>
