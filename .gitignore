@@ -1,0 +1,20 @@
+# Downloaded Atlassian specs: never commit (see docs/BASELINE.md)
+/specs/cache/
+
+# Build output
+/bin/
+/dist/
+*.test
+coverage.out
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/secrets/
+/audit/
+*.audit.jsonl
+
+.DS_Store

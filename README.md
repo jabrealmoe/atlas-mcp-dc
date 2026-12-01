@@ -6,12 +6,12 @@
 
 ![Status: design phase](https://img.shields.io/badge/status-design_phase-f59e0b?style=for-the-badge)
 ![Target: 520 tools](https://img.shields.io/badge/target-520_tools-14b8a6?style=for-the-badge)
-![Planned stack: TypeScript](https://img.shields.io/badge/planned_stack-TypeScript-3178c6?style=for-the-badge)
+![Built with Go](https://img.shields.io/badge/built_with-Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 ![MCP target: 2026-07-28](https://img.shields.io/badge/MCP_target-2026--07--28-7c3aed?style=for-the-badge)
 
 **Three MCP servers that will connect AI assistants to self-hosted Jira, Jira Service Management and Confluence,<br>with access rules enforced by the server, not the prompt.**
 
-[Coverage](#coverage) · [How it works](#how-it-works) · [Access levels](#access-levels) · [Roadmap](#roadmap) · [Build prompt](docs/BUILD_PROMPT.md)
+[Compare](#how-it-compares) · [Coverage](#coverage) · [Token savings](#saving-tokens) · [How it works](#how-it-works) · [Access levels](#access-levels) · [Roadmap](#roadmap) · [Build prompt](docs/BUILD_PROMPT.md)
 
 </div>
 
@@ -27,6 +27,23 @@
 - 🔐 **Safe by default.** A new installation starts as a **read-only user**, and the AI can't raise its own access.
 - 🧠 **Easy on context.** Load a small toolset, search for tools as needed, or show every permitted tool.
 - 🧩 **Ready for apps.** Optional packs will add documented APIs from Data Center apps (plugins).
+
+## How it compares
+
+**If you need something that works today, use one of the existing servers.** This project isn't ready yet. It's meant for teams that run Data Center and need broad admin coverage with strict controls.
+
+| | **atlas-mcp-dc** *(planned)* | [mcp-atlassian](https://github.com/sooperset/mcp-atlassian) | [atlassian-dc-mcp](https://github.com/b1ff/atlassian-dc-mcp) | [Atlassian's official server](https://github.com/atlassian/atlassian-mcp-server) |
+|:--|:--|:--|:--|:--|
+| **Available now** | ❌ Not yet | ✅ Yes | ✅ Yes | ✅ Yes |
+| **Data Center** | ✅ Only focus | ✅ Yes, plus Cloud | ✅ Yes | ❌ Cloud only |
+| **Products** | Jira, JSM, Assets, Confluence | Jira, Confluence¹ | Jira, Confluence, Bitbucket¹ | Many Cloud products |
+| **Tools** | 520 target | 98 | Not compared | Not compared |
+| **Choosing tools** | Toolsets, search or full list | Toolset support² | Not compared | Finds tools on demand |
+| **Language** | Go | Python | TypeScript | Hosted service |
+
+<sub>Checked on December 1, 2026, using each project's README and repository. We haven't tested or security-reviewed these servers. "Not compared" doesn't mean a feature is missing. ¹ Main products named in the README; other features may be available. ² Based on the repository's source files.</sub>
+
+More tools don't automatically make a server better. The goals that set this project apart are **reviewed permissions for every tool, four server-enforced access levels, separate admin credentials, human approval for risky actions, and a documented status for every official API operation**.
 
 ## Coverage
 
@@ -79,6 +96,29 @@ Operators will choose one mode when the server starts:
 | `full` | Every tool allowed by policy | Clients with their own tool search |
 
 All three modes will follow the same access rules.
+
+## Saving tokens
+
+Tool definitions and API responses both use up an AI model's context. These features are planned to keep them small:
+
+| Strategy | How it saves tokens |
+|:--|:--|
+| **Load fewer tools** | Start with a small toolset, or search for tools when needed |
+| **Return only useful fields** | Leave out avatars, links and empty schema details unless requested |
+| **Set size limits** | Limit each response, and say clearly when something was left out |
+| **Get one page at a time** | Return a cursor instead of every result |
+| **Combine common steps** | Use one summary tool instead of passing several large responses through the model |
+| **Keep the tool list stable** | Return tools in the same order, so AI clients that support prompt caching can reuse them |
+
+Savings will depend on the AI client and the task. Search can also add extra steps, so it won't always use fewer tokens. We'll measure complete tasks, not just the size of the tool list, and publish the results before claiming any savings. Smaller responses must never hide missing results, errors or safety information.
+
+<div align="center">
+
+<img src="docs/assets/ai-slop.svg" alt="A cartoon bowl of green AI slop with googly eyes and a six-fingered hand. Its nutrition label lists 100% filler, 0% evidence and a made-up API endpoint." width="760">
+
+**Keep your context window slop-free.**
+
+</div>
 
 ## Access levels
 

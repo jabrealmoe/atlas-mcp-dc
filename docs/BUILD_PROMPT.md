@@ -99,21 +99,32 @@ Jira's REST **v2** is required. Agile, JSM, Assets, Confluence and app APIs each
 
 ## 3. Technology and repository layout
 
-Use strict **TypeScript** on Node.js 22 or a newer supported LTS, with pnpm workspaces. Use the official v2 MCP SDK: `@modelcontextprotocol/server` (2.4.0 when checked; it requires Node 20+ and Zod 4.2+) and its official companion packages as needed. Do not use the v1 `@modelcontextprotocol/sdk` for server code. Read the installed package's types and official docs instead of relying on remembered v1 APIs. Commit the pnpm lockfile.
+Use **Go** in one module, `github.com/jabrealmoe/atlas-mcp-dc`. Set the minimum language version to Go 1.26 and pin a supported toolchain (1.27.4 when checked). Use the official MCP SDK, `github.com/modelcontextprotocol/go-sdk` (v1.9.0 when checked; it requires Go 1.25+ and supports 2026-07-28). Read the pinned module's source and docs instead of relying on remembered APIs. Commit `go.mod` and `go.sum`.
 
-Use Vitest, ESLint and Prettier, and add other dependencies only when they're justified. Adapt this layout if you have a good reason:
+- Register tools with the low-level `Server.AddTool`, so one handler sends every call through the shared pipeline. This API does **not** validate input or output, so the pipeline must do both.
+- For HTTP, set `StreamableHTTPOptions.Stateless = true`. The SDK requires it for the 2026-07-28 protocol.
+- Set `ServerOptions.Capabilities` explicitly, because the SDK otherwise advertises the deprecated logging capability. Use `SetCacheable` to mark results as private when needed, because the SDK defaults to public caching.
+- Build static binaries with `CGO_ENABLED=0`. Use the standard library's `net/http`, `log/slog` and `testing`, and add other dependencies only when they're justified.
+- When decoding JSON, preserve number precision and the difference between missing and `null` values.
+
+Adapt this layout if you have a good reason:
 
 ```text
-apps/{jira,jsm,confluence}/     server entry points
-packages/core/                  MCP adapter, registry, policy, approvals, audit
-packages/http/                  Atlassian HTTP client, auth, pagination, errors
-packages/catalog/               curated operation metadata and validation
-packages/codegen/               spec download, comparison and generation
-packages/tools-{jira,jsm,assets,confluence}/
-packages/packs/<app>/           optional app packs
-packages/testkit/               mock DC server, fixtures, MCP test clients
-specs/sources.lock.json         pinned sources and hashes
-docs/                           guides, decisions, coverage, status
+cmd/atlas-{jira,jsm,confluence}/   one program for each server
+cmd/atlasctl/                     operator command-line tool
+internal/app/                     server setup and configuration
+internal/mcpserver/               MCP adapter and tool modes
+internal/pipeline/                the one path for every tool call
+internal/{policy,approval,audit}/ access, human approval and audit
+internal/atlassian/               HTTP client, auth, pagination, errors
+internal/catalog/                 curated operation metadata and validation
+internal/specs/                   spec download, comparison and inventory
+internal/tools/{jira,jsm,assets,confluence}/
+internal/packs/<app>/             optional app packs
+internal/testkit/                 mock DC server, fixtures, MCP test clients
+tools/                            code and documentation generators
+specs/sources.lock.json           pinned sources and hashes
+docs/                             guides, decisions, coverage, status
 ```
 
 Every tool call must go through **one shared pipeline**, whether it is called directly, through search mode, or from a composite tool:
@@ -299,6 +310,19 @@ For each tool:
 - **Pagination:** support each endpoint's real pagination. Return an opaque cursor for the next page, and check authorization again for every page. Detect loops, and treat totals as optional. Set limits on pages, items, bytes and time. If results are incomplete, say so.
 - **Errors:** return `isError: true` with a stable code, a safe message, a suggested fix, whether a retry is safe, and the upstream status and request ID if available. Include at least `AUTH_REQUIRED`, `PERMISSION_DENIED`, `WEBSUDO_REQUIRED`, `NOT_FOUND_OR_FORBIDDEN`, `VALIDATION_FAILED`, `CONFLICT`, `RATE_LIMITED`, `UNSUPPORTED_VERSION`, `APP_UNAVAILABLE`, `INSTANCE_READ_ONLY`, `APPROVAL_REQUIRED`, `OUTCOME_UNKNOWN` and `UPSTREAM_ERROR`. A policy denial must not reveal that a hidden tool or target exists. Use MCP protocol errors for unknown tools and malformed protocol requests.
 
+### Token efficiency
+
+Treat token use as a measured requirement, not a marketing claim:
+
+- Measure the size of tool definitions, tool results and complete tasks for each tool mode. Count repeated definitions, search steps, retries and extra pages. A smaller tool list doesn't prove that the whole task is cheaper.
+- In normal tests, use deterministic UTF-8 byte counts. Don't call them token counts. Only report tokens for a named model using that provider's token counter, and get my approval before making paid calls.
+- Compare the same successful tasks with the same data, model and settings. Report accuracy, number of calls and response time as well as size. A cheaper task that fails isn't a saving.
+- Give every tool a tested maximum size for its definition and result. Return compact JSON, use safe default fields, and let callers request more allowed fields.
+- The text version needed for older clients can duplicate `structuredContent`. Measure that cost, and don't assume how a client sends results to its model.
+- Show when results are incomplete, and provide a cursor or a narrower query. Never cut a JSON value in a way that makes it invalid, and never remove errors, versions, warnings or details needed for approval to save space.
+- Prefer combined tools only when they reduce the size of a complete task and keep every policy check. Don't use an outside LLM to summarize results.
+- Keep tool definitions and ordering stable to support prompt caching, but don't promise savings. Cache API data only when it's safe for that caller, and never reuse it across callers.
+
 Add a small set of read-only resources, such as server capabilities and JQL, CQL and AQL help, plus a few useful prompts. Apply the same access rules to resources and prompts, and don't count them as tools.
 
 ## 8. App (plugin) packs
@@ -408,11 +432,12 @@ Tests must verify behaviour. Automatically generated tests that only repeat the 
 | HTTP | Context paths, encoding, redirects, TLS, proxies, pagination, 401/403/404/409/429/5xx responses, invalid JSON, HTML login pages, timeouts and unknown write outcomes |
 | Security | Every threat-model mitigation; fuzzing for paths, queries, cursors and manifests; checks for secret leaks |
 | MCP | Official conformance tools where available; stdio and HTTP; current and 2025-11-25 clients; caching, pagination, MRTR and isolation between users |
+| Size | Definition and result limits; repeatable byte measurements by mode; invalid JSON or hidden missing data causes a failure |
 | Model use | At least 60 realistic tasks: 20 per server, covering finding the right tool, ambiguous requests, denials, prompt injection and recovery. Define success in advance, and report the model, settings and results. Don't run paid model tests without my approval. |
 
 **Live tests are opt-in.** Never run them against production. Use disposable DC instances with valid evaluation or developer licences that I provide. Don't bypass licensing. Create separate accounts for a customer, a user, an agent, a project or space admin, a product admin and a system admin. Each test must create its own uniquely named data and clean up only that data. Run disruptive system tests only on an instance that can be reset, and ask me first. Without live access, complete the mock tests and leave operations marked `mock-tested`.
 
-In CI, run formatting, linting, strict type checks, builds, tests, generated-file checks, tool counts, secret scanning, dependency checks and container scanning. Don't put live credentials in pull request CI. Pin GitHub Actions to full commit SHAs, use minimal token permissions, and never run untrusted pull request code with secrets. Normal tests must not need Atlassian's website. If the specs can't be redistributed, use small fixtures you wrote yourself for normal tests. Run the full spec comparison as a separate job that downloads the pinned files and verifies their hashes. It must pass before release, and a download failure must not count as a pass.
+In CI, run `gofmt`, `go vet`, Staticcheck, builds, `go test -race`, fuzz test seeds, `govulncheck`, `go mod verify` and a `go mod tidy` check. Also check generated files, tool counts, secrets and containers. Don't put live credentials in pull request CI. Pin GitHub Actions to full commit SHAs, use minimal token permissions, and never run untrusted pull request code with secrets. Normal tests must not need Atlassian's website. If the specs can't be redistributed, use small fixtures you wrote yourself for normal tests. Run the full spec comparison as a separate job that downloads the pinned files and verifies their hashes. It must pass before release, and a download failure must not count as a pass.
 
 Require at least 90% branch coverage for policy, approval, credential and URL-building code, and 80% line coverage overall for handwritten code. Coverage doesn't replace the checks above.
 
