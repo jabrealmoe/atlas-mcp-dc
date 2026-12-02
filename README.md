@@ -4,7 +4,7 @@
 
 <br><br>
 
-![Status: design phase](https://img.shields.io/badge/status-design_phase-f59e0b?style=for-the-badge)
+![Status: mock-tested preview](https://img.shields.io/badge/status-mock--tested_preview-f59e0b?style=for-the-badge)
 ![Target: 520 tools](https://img.shields.io/badge/target-520_tools-14b8a6?style=for-the-badge)
 ![Built with Go](https://img.shields.io/badge/built_with-Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 ![MCP target: 2026-07-28](https://img.shields.io/badge/MCP_target-2026--07--28-7c3aed?style=for-the-badge)
@@ -18,7 +18,25 @@
 ---
 
 > [!IMPORTANT]
-> **This project is in the design phase, and there is nothing to install yet.** Everything below describes the planned design. The [build prompt](docs/BUILD_PROMPT.md) is the full specification.
+> **This is an early preview with 13 tools, and they've only been tested with mocks.** None has been tested on a real Atlassian instance, so don't use this with production data. The other tools, HTTP, OAuth, search mode, app packs and downloads are **still planned**. See the [current status](docs/STATUS.md).
+
+## Try the preview
+
+You need Go 1.26 or later. Go may automatically download the version this project uses.
+
+```bash
+go build -o bin/ ./cmd/...
+```
+
+This creates `atlas-jira`, `atlas-jsm`, `atlas-confluence` and the `atlasctl` settings checker in `bin/`. To connect one to your AI client, follow the [configuration guide](docs/CONFIGURATION.md). Use a **test instance** and an account with only the permissions it needs.
+
+| Working in the preview (mock-tested) | Still planned |
+|:--|:--|
+| [13 tools](docs/TOOLS.md) across Jira, Agile, JSM, Assets and Confluence | The rest of the 520-tool target |
+| Four access levels, allowlists and read-only mode | Live testing for every tool |
+| One-time human approvals and audit records | Critical actions, and destructive actions outside local tests |
+| Local connections (stdio) with personal access tokens | Secure HTTP for multiple users, and OAuth |
+| Small toolsets, selected fields and size limits | Search and full-list modes, with measured token use |
 
 ## Why atlas-mcp-dc?
 
@@ -66,15 +84,15 @@ It won't extend Atlassian's support or add features to its products. It's being 
 
 ## How it compares
 
-**If you need something that works today, use one of the existing servers.** This project isn't ready yet. It's meant for teams that run Data Center and need broad admin coverage with strict controls.
+**If you need something that works today, use one of the existing servers.** This project is only an early preview. It's meant for teams that run Data Center and need broad admin coverage with strict controls.
 
 | | **atlas-mcp-dc** *(planned)* | [mcp-atlassian](https://github.com/sooperset/mcp-atlassian) | [atlassian-dc-mcp](https://github.com/b1ff/atlassian-dc-mcp) | [Atlassian's official server](https://github.com/atlassian/atlassian-mcp-server) |
 |:--|:--|:--|:--|:--|
-| **Available now** | ❌ Not yet | ✅ Yes | ✅ Yes | ✅ Yes |
+| **Available now** | 🧪 13-tool preview | ✅ Yes | ✅ Yes | ✅ Yes |
 | **Data Center** | ✅ Only focus | ✅ Yes, plus Cloud | ✅ Yes | ❌ Cloud only |
 | **Products** | Jira, JSM, Assets, Confluence | Jira, Confluence¹ | Jira, Confluence, Bitbucket¹ | Many Cloud products |
-| **Tools** | 520 target | 98 | Not compared | Not compared |
-| **Choosing tools** | Toolsets, search or full list | Toolset support² | Not compared | Finds tools on demand |
+| **Tools** | 13 now, 520 target | 98 | Not compared | Not compared |
+| **Choosing tools** | Toolsets now; search and full list planned | Toolset support² | Not compared | Finds tools on demand |
 | **Language** | Go | Python | TypeScript | Hosted service |
 
 <sub>Checked on December 1, 2026, using each project's README and repository. We haven't tested or security-reviewed these servers. "Not compared" doesn't mean a feature is missing. ¹ Main products named in the README; other features may be available. ² Based on the repository's source files.</sub>
@@ -94,9 +112,9 @@ Atlassian's specs list **743 unique operations** after removing the Jira operati
 | 📘 `confluence` | Confluence REST | 183 | **125** |
 | | **Total** | **743** | **520** |
 
-Duplicates, unfinished tools and app-pack tools don't count toward the target.
+**Built so far:** 13 tools. See the [coverage report](docs/COVERAGE.md). Duplicates, unfinished tools and app-pack tools don't count toward the target.
 
-**Main product targets:** Jira and JSM 11.3 LTS, and Confluence 10.2 LTS. Confluence 11.x is a secondary target. Versions will be checked again before the build starts.
+**Main product targets:** Jira and JSM 11.3 LTS, and Confluence 10.2 LTS. Confluence 11.x is a secondary target. Versions will be checked again before each release.
 
 ## How it works
 
@@ -123,7 +141,7 @@ flowchart LR
 
 ### Choose how tools appear
 
-Operators will choose one mode when the server starts:
+Operators will choose one mode when the server starts. **Only `toolsets` is available now.**
 
 | Mode | What the AI sees | Best for |
 |:--|:--|:--|
@@ -195,8 +213,8 @@ Candidates include ScriptRunner (operator-defined endpoints only), Tempo, Xray, 
 
 ## Roadmap
 
-- [ ] **Phase 0: Research.** Check versions, specs, terms and security risks
-- [ ] **Phase 1: Working slice.** Build about 12 tools across all three servers, then stop for review
+- [ ] **Phase 0: Research** *(in review)*: Check versions, specs, terms and security risks
+- [ ] **Phase 1: Working slice** *(in review)*: Build 13 tools across all three servers, then stop for review
 - [ ] **Phase 2: Jira.** Reach at least 300 platform and Agile tools
 - [ ] **Phase 3: JSM and Assets.** Add at least 95 tools
 - [ ] **Phase 4: Confluence.** Add at least 125 tools and check 11.x compatibility
@@ -206,14 +224,14 @@ Candidates include ScriptRunner (operator-defined endpoints only), Tempo, Xray, 
 
 A tool will be marked `live-verified` only after it works on a real Data Center instance. Passing mock tests won't be enough.
 
-## Start the build
+## Continue the build
 
-The project is designed to be built with [Claude Code](https://code.claude.com/docs):
+Phases 0 and 1 are ready for review. The project is designed to be built with [Claude Code](https://code.claude.com/docs). After that review:
 
 1. Read the [build prompt](docs/BUILD_PROMPT.md), especially the [Git rules](docs/BUILD_PROMPT.md#14-git-rules). They allow Claude to push feature branches and open pull requests, but not to push to `main` or merge.
 2. Open a new Claude Code session in your local copy of this repository.
-3. Paste in everything below the first horizontal line of the prompt.
-4. Review the results when the build stops at the end of Phase 1.
+3. Ask Claude to read `CLAUDE.md`, `docs/STATUS.md` and the build prompt, then start the next approved phase.
+4. Review each pull request before merging it.
 
 > [!WARNING]
 > This repository is public. Never commit credentials, licence keys, private hostnames or data from your Atlassian instance. Never run live tests against production.

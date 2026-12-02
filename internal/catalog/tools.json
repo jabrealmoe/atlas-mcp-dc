@@ -1,0 +1,510 @@
+[
+  {
+    "name": "jira_issue_get",
+    "title": "Get Jira issue",
+    "description": "Get one Jira issue by key or ID. Returns a small set of fields unless you request more. Use jira_issue_search to find issues. Requires permission to view the issue.",
+    "server": "jira",
+    "domain": "jira",
+    "toolset": "issues",
+    "tier": "user",
+    "operation": "GET /rest/api/2/issue/{}",
+    "permission": {
+      "kind": "project",
+      "keys": [
+        "BROWSE_PROJECTS"
+      ],
+      "evidence": "https://developer.atlassian.com/server/jira/platform/rest/v11003/api-group-issue/",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "unavailable"
+    },
+    "effect": "read",
+    "impact": "normal",
+    "idempotent": true,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "none",
+    "boundary": "project",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 60000,
+    "source": {
+      "spec": "jira-11.3.14",
+      "operationId": "getIssue"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jira_issue_search",
+    "title": "Search Jira issues",
+    "description": "Search for Jira issues with JQL. Returns one page of short summaries, plus nextCursor if there are more. Use jira_issue_get for details. Returns only issues you can view.",
+    "server": "jira",
+    "domain": "jira",
+    "toolset": "issues",
+    "tier": "user",
+    "operation": "POST /rest/api/2/search",
+    "permission": {
+      "kind": "project",
+      "keys": [
+        "BROWSE_PROJECTS"
+      ],
+      "evidence": "https://confluence.atlassian.com/adminjiraserver/managing-project-permissions-938847145.html",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "unavailable"
+    },
+    "effect": "read",
+    "impact": "normal",
+    "idempotent": true,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "startAt",
+    "boundary": "project",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 60000,
+    "source": {
+      "spec": "jira-11.3.14",
+      "operationId": "searchUsingSearchRequest"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jira_comment_add",
+    "title": "Add Jira comment",
+    "description": "Add a comment to a Jira issue. Anyone who can view the issue may see it, and it may send notifications. Service Management issues are refused; use jsm_request_comment_add so visibility is explicit. Requires Add Comments permission.",
+    "server": "jira",
+    "domain": "jira",
+    "toolset": "issues",
+    "tier": "user",
+    "operation": "POST /rest/api/2/issue/{}/comment",
+    "permission": {
+      "kind": "project",
+      "keys": [
+        "ADD_COMMENTS"
+      ],
+      "evidence": "https://confluence.atlassian.com/adminjiraserver/managing-project-permissions-938847145.html",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "mypermissions"
+    },
+    "effect": "write",
+    "impact": "normal",
+    "idempotent": false,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "none",
+    "boundary": "project",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 4000,
+    "source": {
+      "spec": "jira-11.3.14",
+      "operationId": "addComment"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jira_comment_delete",
+    "title": "Delete Jira comment",
+    "description": "Permanently delete one Jira comment. Requires human approval, and permission to delete all comments or your own. In this release, it works only with loopback test servers.",
+    "server": "jira",
+    "domain": "jira",
+    "toolset": "issues",
+    "tier": "user",
+    "operation": "DELETE /rest/api/2/issue/{}/comment/{}",
+    "permission": {
+      "kind": "project",
+      "keys": [
+        "DELETE_ALL_COMMENTS",
+        "DELETE_OWN_COMMENTS"
+      ],
+      "evidence": "https://confluence.atlassian.com/adminjiraserver/managing-project-permissions-938847145.html",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "mypermissions"
+    },
+    "effect": "destructive",
+    "impact": "high",
+    "idempotent": false,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "none",
+    "boundary": "project",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 4000,
+    "source": {
+      "spec": "jira-11.3.14",
+      "operationId": "deleteComment"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jira_board_list",
+    "title": "List Agile boards",
+    "description": "List the Jira Software boards you can view, one page at a time. You can filter by name or type. Unavailable when access is limited to specific projects, because a board can include several projects.",
+    "server": "jira",
+    "domain": "agile",
+    "toolset": "agile",
+    "tier": "user",
+    "operation": "GET /rest/agile/1.0/board",
+    "permission": {
+      "kind": "object",
+      "keys": [
+        "board visibility"
+      ],
+      "evidence": "https://developer.atlassian.com/server/jira/platform/rest/v11003/api-group-board/",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "unavailable"
+    },
+    "effect": "read",
+    "impact": "normal",
+    "idempotent": true,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "startAt",
+    "boundary": "global",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 30000,
+    "source": {
+      "spec": "jira-11.3.14",
+      "operationId": "getAllBoards"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jira_version_create",
+    "title": "Create project version",
+    "description": "Create an unreleased version in a Jira project. Requires permission to administer that project.",
+    "server": "jira",
+    "domain": "jira",
+    "toolset": "projects",
+    "tier": "delegated",
+    "operation": "POST /rest/api/2/version",
+    "permission": {
+      "kind": "project",
+      "keys": [
+        "ADMINISTER_PROJECTS"
+      ],
+      "evidence": "https://confluence.atlassian.com/adminjiraserver/managing-project-permissions-938847145.html",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "mypermissions"
+    },
+    "effect": "write",
+    "impact": "normal",
+    "idempotent": false,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "none",
+    "boundary": "project",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 4000,
+    "source": {
+      "spec": "jira-11.3.14",
+      "operationId": "createVersion"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jira_permission_scheme_list",
+    "title": "List permission schemes",
+    "description": "List the IDs, names and descriptions of Jira permission schemes, without their individual permissions. Requires Jira administrator permission. Unavailable when access is limited to specific projects.",
+    "server": "jira",
+    "domain": "jira",
+    "toolset": "administration",
+    "tier": "admin",
+    "operation": "GET /rest/api/2/permissionscheme",
+    "permission": {
+      "kind": "global",
+      "keys": [
+        "ADMINISTER"
+      ],
+      "evidence": "https://developer.atlassian.com/server/jira/platform/rest/v11003/api-group-permissionscheme/",
+      "verified": false,
+      "objectEnforced": false,
+      "precheck": "mypermissions"
+    },
+    "effect": "read",
+    "impact": "normal",
+    "idempotent": true,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "none",
+    "boundary": "global",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 60000,
+    "source": {
+      "spec": "jira-11.3.14",
+      "operationId": "getPermissionSchemes"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jira_cluster_node_list",
+    "title": "List cluster nodes",
+    "description": "List the state and version of each Jira Data Center node. IP addresses are left out. Requires Jira system administrator permission. Unavailable when access is limited to specific projects.",
+    "server": "jira",
+    "domain": "jira",
+    "toolset": "system",
+    "tier": "sysadmin",
+    "operation": "GET /rest/api/2/cluster/nodes",
+    "permission": {
+      "kind": "global",
+      "keys": [
+        "SYSTEM_ADMIN"
+      ],
+      "evidence": "https://developer.atlassian.com/server/jira/platform/rest/v11003/api-group-cluster/",
+      "verified": false,
+      "objectEnforced": false,
+      "precheck": "mypermissions"
+    },
+    "effect": "read",
+    "impact": "normal",
+    "idempotent": true,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "none",
+    "boundary": "global",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 30000,
+    "source": {
+      "spec": "jira-11.3.14",
+      "operationId": "getAllNodes"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jsm_request_get",
+    "title": "Get customer request",
+    "description": "Get one Jira Service Management request by key or ID. Field values are left out unless requested. Requires access to the request as a customer or agent.",
+    "server": "jsm",
+    "domain": "jsm",
+    "toolset": "requests",
+    "tier": "user",
+    "operation": "GET /rest/servicedeskapi/request/{}",
+    "permission": {
+      "kind": "object",
+      "keys": [
+        "request access"
+      ],
+      "evidence": "https://developer.atlassian.com/server/jira-servicedesk/rest/v1103/api-group-customer-request/",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "unavailable"
+    },
+    "effect": "read",
+    "impact": "normal",
+    "idempotent": true,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "none",
+    "boundary": "project",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 60000,
+    "source": {
+      "spec": "jsm-11.3.14",
+      "operationId": "getCustomerRequestByIdOrKey"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jsm_request_comment_add",
+    "title": "Add request comment",
+    "description": "Add a comment to a Jira Service Management request. Set visibility to \"public\" (customers can see it and may be notified) or \"internal\" (for the service team). Requires human approval and permission to add that type of comment.",
+    "server": "jsm",
+    "domain": "jsm",
+    "toolset": "requests",
+    "tier": "user",
+    "operation": "POST /rest/servicedeskapi/request/{}/comment",
+    "permission": {
+      "kind": "object",
+      "keys": [
+        "customer or agent comment access"
+      ],
+      "evidence": "https://developer.atlassian.com/server/jira-servicedesk/rest/v1103/api-group-customer-request/",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "unavailable"
+    },
+    "effect": "write",
+    "impact": "high",
+    "idempotent": false,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "none",
+    "boundary": "project",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 4000,
+    "source": {
+      "spec": "jsm-11.3.14",
+      "operationId": "createRequestComment"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "jsm_assets_object_get",
+    "title": "Get Assets object",
+    "description": "Get a short summary of one Assets object by numeric ID, without its attributes. Requires access to the object through Assets roles.",
+    "server": "jsm",
+    "domain": "assets",
+    "toolset": "assets",
+    "tier": "delegated",
+    "operation": "GET /rest/assets/1.0/object/{}",
+    "permission": {
+      "kind": "assets-role",
+      "keys": [
+        "Assets object access"
+      ],
+      "evidence": "https://developer.atlassian.com/server/jira-servicedesk/rest/v1103/api-group-assets---object/",
+      "verified": false,
+      "objectEnforced": false,
+      "precheck": "unavailable"
+    },
+    "effect": "read",
+    "impact": "normal",
+    "idempotent": true,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=11.3 <12",
+    "pagination": "none",
+    "boundary": "assetSchema",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 8000,
+    "source": {
+      "spec": "jsm-11.3.14",
+      "operationId": "loadObject"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "confluence_page_get",
+    "title": "Get Confluence page",
+    "description": "Get one current Confluence page by numeric ID. Returns page details by default. Set includeBody to true to read part of its storage-format content, then use nextBodyOffset to continue. Check that the version stays the same between parts. Requires permission to view the page.",
+    "server": "confluence",
+    "domain": "confluence",
+    "toolset": "content",
+    "tier": "user",
+    "operation": "GET /rest/api/content/{}",
+    "permission": {
+      "kind": "space",
+      "keys": [
+        "view page"
+      ],
+      "evidence": "https://developer.atlassian.com/server/confluence/rest/v10223/api-group-content-resource/",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "unavailable"
+    },
+    "effect": "read",
+    "impact": "normal",
+    "idempotent": true,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=10.2 <12",
+    "pagination": "bodyOffset",
+    "boundary": "space",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 120000,
+    "source": {
+      "spec": "confluence-10.2.23",
+      "operationId": "getContentById"
+    },
+    "verification": "mock-tested"
+  },
+  {
+    "name": "confluence_page_text_replace",
+    "title": "Replace text on a page",
+    "description": "Replace text that appears exactly once in the storage-format content of a Confluence page. Stops if the page version has changed. Set dryRun to true to preview an estimated change without saving it. May notify people watching the page. Requires permission to edit the page.",
+    "server": "confluence",
+    "domain": "confluence",
+    "toolset": "content",
+    "tier": "user",
+    "operation": "PUT /rest/api/content/{}",
+    "permission": {
+      "kind": "space",
+      "keys": [
+        "edit page"
+      ],
+      "evidence": "https://confluence.atlassian.com/doc/space-permissions-overview-139521.html",
+      "verified": false,
+      "objectEnforced": true,
+      "precheck": "unavailable"
+    },
+    "effect": "write",
+    "impact": "normal",
+    "idempotent": false,
+    "auth": {
+      "pat": "unverified",
+      "oauth3lo": "unverified",
+      "oauth2lo": "unverified"
+    },
+    "webSudo": "unverified",
+    "versions": ">=10.2 <12",
+    "pagination": "none",
+    "boundary": "space",
+    "maxDefinitionBytes": 3000,
+    "maxResultBytes": 12000,
+    "source": {
+      "spec": "confluence-10.2.23",
+      "operationId": "update_2"
+    },
+    "verification": "mock-tested"
+  }
+]
